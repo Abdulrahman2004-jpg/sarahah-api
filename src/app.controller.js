@@ -40,7 +40,7 @@ const bootstrap = async () => {
     app.use("/user", userController);
     app.use("/message", messageController);
 
-    app.all("*", (req, res) => {
+    app.use((req, res) => {
         return res.status(404).json({ message: "Route not found" });
     });
 
